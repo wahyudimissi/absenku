@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Absenku — Mockup Aplikasi Absensi</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root{
+    --bg:#F3F5FA;
+    --surface:#FFFFFF;
+    --ink:#15213B;
+    --primary:#1E2A4A;
+    --primary-soft:#E7EAF3;
+    --accent:#FF7A45;
+    --accent-dark:#E85F2A;
+    --accent-soft:#FFE7DA;
+    --success:#1FAA59;
+    --success-soft:#E3F8EA;
+    --warning:#F0A324;
+    --warning-soft:#FFF3DC;
+    --danger:#E5484D;
+    --danger-soft:#FDE7E8;
+    --muted:#7A8194;
+    --border:#E7E9F0;
+    --font-display:'Plus Jakarta Sans', sans-serif;
+    --font-body:'Inter', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:var(--font-body);
+    background:#EEF0F5;
+    background-image: radial-gradient(circle at 20% 10%, #E4E9FA 0%, #EEF0F5 45%);
+    min-height:100vh;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:40px 16px;
+    color:var(--ink);
+  }
+
+  /* ===== Page intro ===== */
+  .stage{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:28px;
+  }
+  .stage-head{
+    text-align:center;
+    max-width:420px;
+  }
+  .stage-head .eyebrow{
+    font-family:var(--font-display);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent-dark);
+  }
+  .stage-head h1{
+    font-family:var(--font-display);
+    font-size:24px;
+    font-weight:800;
+    margin-top:6px;
+    color:var(--primary);
+  }
+  .stage-head p{
+    font-size:13px;
+    color:var(--muted);
+    margin-top:6px;
+    line-height:1.5;
+  }
+
+  /* ===== Phone frame (Android style) ===== */
+  .device{
+    width:380px;
+    height:800px;
+    background:#0D1220;
+    border-radius:46px;
+    padding:14px;
+    box-shadow:0 40px 80px -20px rgba(15,23,42,.45), 0 0 0 2px #05070c;
+    position:relative;
+  }
+  .screen{
+    width:100%;
+    height:100%;
+    background:var(--bg);
+    border-radius:32px;
+    overflow:hidden;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+  }
+  .cam-hole{
+    position:absolute;
+    top:10px; left:50%;
+    transform:translateX(-50%);
+    width:12px; height:12px;
+    background:#000;
+    border-radius:50%;
+    z-index:50;
+    box-shadow:0 0 0 2px #111;
+  }
+
+  /* ===== Status bar ===== */
+  .statusbar{
+    height:38px;
+    flex:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 22px 0 20px;
+    font-family:var(--font-display);
+    font-size:12px;
+    font-weight:700;
+    color:var(--ink);
+    background:transparent;
+    position:relative;
+    z-index:20;
+  }
+  .statusbar .icons{ display:flex; align-items:center; gap:5px; }
+
+  /* ===== Scrollable content ===== */
+  .content{
+    flex:1;
+    overflow-y:auto;
+    -ms-overflow-style:none;
+    scrollbar-width:none;
+  }
+  .content::-webkit-scrollbar{ display:none; }
+
+  /* ===== Bottom nav ===== */
+  .bottomnav{
+    flex:none;
+    display:flex;
+    background:var(--surface);
+    border-top:1px solid var(--border);
+    padding:10px 6px 14px;
+    justify-content:space-around;
+    position:relative;
+    z-index:20;
+  }
+  .navitem{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:3px;
+    color:var(--muted);
+    font-size:10px;
+    font-weight:600;
+    font-family:var(--font-display);
+    cursor:pointer;
+    padding:4px 10px;
+    border-radius:14px;
+    transition:.15s;
+    background:none;
+    border:none;
+  }
+  .navitem.active{ color:var(--accent-dark); background:var(--accent-soft); }
+  .navitem svg{ width:20px; height:20px; }
+
+  /* ===== Generic bits ===== */
+  .px{ padding-left:20px; padding-right:20px; }
+  .card{
+    background:var(--surface);
+    border-radius:18px;
+    padding:16px;
+    border:1px solid var(--border);
+  }
+  .btn{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:14px;
+    border-radius:14px;
+    border:none;
+    cursor:pointer;
+    padding:14px;
+    width:100%;
+    transition:.15s;
+  }
+  .btn-primary{ background:var(--primary); color:#fff; }
+  .btn-primary:active{ transform:scale(.98); }
+  .btn-accent{ background:var(--accent); color:#fff; box-shadow:0 10px 20px -8px rgba(255,122,69,.6); }
+  .btn-accent:active{ transform:scale(.98); }
+  .btn-ghost{ background:var(--primary-soft); color:var(--primary); }
+  .badge{
+    font-family:var(--font-display);
+    font-size:10px;
+    font-weight:700;
+    padding:4px 9px;
+    border-radius:20px;
+    display:inline-block;
+  }
+  .badge-success{ background:var(--success-soft); color:var(--success); }
+  .badge-warning{ background:var(--warning-soft); color:#9A6A00; }
+  .badge-danger{ background:var(--danger-soft); color:var(--danger); }
+  .badge-muted{ background:var(--primary-soft); color:var(--muted); }
+  .field{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    margin-bottom:14px;
+  }
+  .field label{
+    font-size:11px;
+    font-weight:700;
+    color:var(--primary);
+    font-family:var(--font-display);
+  }
+  .field input, .field select{
+    border:1.5px solid var(--border);
+    border-radius:12px;
+    padding:12px 14px;
+    font-size:13px;
+    font-family:var(--font-body);
+    background:var(--surface);
+    outline:none;
+    color:var(--ink);
+  }
+  .field input:focus{ border-color:var(--accent); }
+  .row{ display:flex; align-items:center; }
+  .between{ justify-content:space-between; }
+  .gap8{ gap:8px; }
+  .gap10{ gap:10px; }
+  .gap12{ gap:12px; }
+  .muted{ color:var(--muted); }
+  .h-title{ font-family:var(--font-display); font-weight:800; color:var(--primary); }
+
+  /* ===== Dark mode ===== */
+  .screen.dark{
+    --bg:#12162A;
+    --surface:#1B2036;
+    --ink:#EDEFF5;
+    --primary:#8B9BFF;
+    --primary-soft:#232A46;
+    --accent-soft:#3A2A22;
+    --success-soft:#173626;
+    --warning-soft:#3A2E12;
+    --danger-soft:#3A1E20;
+    --muted:#8E96AE;
+    --border:#2A3050;
+  }
+  .method-chip{ flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; padding:10px 4px; border-radius:12px; cursor:pointer; background:none; }
+  .toggle{ width:44px; height:24px; border-radius:20px; border:none; position:relative; cursor:pointer; padding:0; transition:.15s; }
+  .toggle .knob{ position:absolute; top:2px; width:20px; height:20px; border-radius:50%; background:#fff; transition:.18s; box-shadow:0 1px 3px rgba(0,0,0,.3); }
+
+  /* nav dev controls under phone (not part of app) */
+  .devnote{
+    max-width:380px;
+    text-align:center;
+    font-size:11px;
+    color:var(--muted);
+    line-height:1.5;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="stage-head">
+    <div class="eyebrow">Mockup Tampilan Android</div>
+    <h1>Absenku — Aplikasi Absensi Guru</h1>
+    <p>Prototipe interaktif: coba tombol untuk berpindah antar layar. Login sebagai Guru atau Admin. Coba menu Absen → pilih metode verifikasi (Selfie+GPS/QR/NFC-RFID/Fingerprint) → lihat layar konfirmasi. Mode gelap ada di Profil.</p>
+  </div>
+
+  <div class="device">
+    <div class="cam-hole"></div>
+    <div class="screen">
+      <div class="statusbar">
+        <span id="clockTime">09:41</span>
+        <div class="icons">
+          <svg viewBox="0 0 20 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="0.5" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="0.5" fill="currentColor"/><rect x="10" y="2" width="3" height="10" rx="0.5" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="0.5" fill="currentColor"/></svg>
+          <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><rect x="0.5" y="0.5" width="15" height="11" rx="2.5" stroke="currentColor"/><rect x="2" y="2" width="10" height="8" rx="1.5" fill="currentColor"/><rect x="16" y="4" width="1.5" height="4" rx="0.5" fill="currentColor"/></svg>
+        </div>
+      </div>
+      <div class="content px" id="app"></div>
+      <div id="bottomnav"></div>
+    </div>
+  </div>
+
+  <div class="devnote">Data (nama, angka, riwayat) bersifat contoh untuk keperluan demo tampilan.</div>
+</div>
+
+<script>
+/* ============ STATE ============ */
+let state = {
+  screen: 'login',
+  role: 'karyawan', // 'karyawan' | 'admin'
+  loginRole: 'karyawan',
+  absenStatus: { masuk: null, keluar: null },
+  toastMsg: null,
+  darkMode: false,
+  verifyMethod: 'selfie',
+  loginError: null,
+  izinJenis: 'Sakit',
+  lastIzin: null,
+  lastLembur: null,
+  notifKategori: 'Umum',
+  notifFilter: 'Semua',
+  expandedNotif: null,
+  lastNotif: null,
+  laporanPeriode: 'Agustus 2026',
+  showPeriodePicker: false,
+  kirimEmail: true,
+  kirimSms: false,
+  kirimAplikasi: true,
+  sandiError: null,
+  instansiNama: 'SMK Negeri 1 Jakarta',
+  editInstansi: false,
+  izinFilter: 'Semua',
+  karyawanSearch: '',
+  karyawanFilter: 'Semua'
+};
+
+const laporanData = {
+  'Agustus 2026': { chart:[70,85,60,90,75,95,88], hadir:'96%', telat:'4.2%', cuti:'12' },
+  'Juli 2026': { chart:[65,80,55,85,70,90,82], hadir:'94%', telat:'5.1%', cuti:'9' },
+  'Juni 2026': { chart:[75,88,65,92,80,96,90], hadir:'97%', telat:'3.5%', cuti:'15' },
+  'Mei 2026': { chart:[68,78,58,88,72,91,84], hadir:'93%', telat:'5.8%', cuti:'7' },
+};
+
+let adminUsers = [
+  { id:1, name:'Admin', email:'admin@perusahaan.id', akses:'Kelola Guru, Laporan, Persetujuan Izin, Kelola Admin', active:true },
+  { id:2, name:'Nia Kurnia', email:'nia.kurnia@perusahaan.id', akses:'Kelola Guru, Laporan, Persetujuan Izin', active:true },
+  { id:3, name:'Yusuf Maulana', email:'yusuf.maulana@perusahaan.id', akses:'Kelola Guru, Laporan', active:false },
+];
+
+const employees = [
+  { name:'Siti Rahma', pos:'Staff Marketing', status:'Hadir', time:'07:52', color:'success', active:true },
+  { name:'Budi Santoso', pos:'Staff Gudang', status:'Terlambat', time:'08:41', color:'warning', active:true },
+  { name:'Andi Prakoso', pos:'Staff IT', status:'Hadir', time:'07:48', color:'success', active:true },
+  { name:'Dewi Lestari', pos:'Finance', status:'Izin', time:'-', color:'muted', active:true },
+  { name:'Rian Hidayat', pos:'Sales', status:'Alpha', time:'-', color:'danger', active:false },
+  { name:'Nia Kurnia', pos:'HRD', status:'Hadir', time:'07:55', color:'success', active:true },
+];
+
+const history = [
+  { tgl:'Sen, 3 Agu 2026', masuk:'07:58', keluar:'17:03', status:'Tepat Waktu', color:'success' },
+  { tgl:'Sel, 4 Agu 2026', masuk:'08:12', keluar:'17:00', status:'Terlambat', color:'warning' },
+  { tgl:'Rab, 5 Agu 2026', masuk:'07:50', keluar:'—', status:'Sedang Bekerja', color:'muted' },
+  { tgl:'Kam, 30 Jul 2026', masuk:'—', keluar:'—', status:'Izin', color:'muted' },
+  { tgl:'Jum, 29 Jul 2026', masuk:'07:45', keluar:'17:05', status:'Tepat Waktu', color:'success' },
+];
+
+let notifications = [
+  { id:1, kategori:'Kebijakan', judul:'Perubahan Jam Masuk Mulai 10 Agustus', isi:'Mulai 10 Agustus 2026, jam masuk kerja berubah menjadi 07:30 WIB untuk seluruh cabang. Mohon menyesuaikan jadwal keberangkatan masing-masing.', target:'Semua Guru', waktu:'Kemarin, 16:20', dibaca:false, dari:'Admin' },
+  { id:2, kategori:'Acara', judul:'Rapat Evaluasi Bulanan', isi:'Rapat evaluasi kinerja bulan Juli akan dilaksanakan Jumat, 7 Agustus 2026 pukul 09:00 di Ruang Rapat Lt.3. Kehadiran seluruh guru wajib.', target:'Semua Guru', waktu:'2 hari lalu', dibaca:true, dari:'Admin' },
+  { id:3, kategori:'Darurat', judul:'Pemadaman Listrik Terjadwal', isi:'PLN akan melakukan pemadaman listrik di area Kantor Pusat pada Sabtu, 8 Agustus 2026 pukul 08:00–14:00. Absensi akan menggunakan metode manual sementara.', target:'Semua Guru', waktu:'3 hari lalu', dibaca:false, dari:'Admin' },
+  { id:4, kategori:'Umum', judul:'Slip Gaji Juli Telah Terbit', isi:'Slip gaji periode Juli 2026 sudah dapat diunduh melalui menu Slip Gaji pada aplikasi.', target:'Semua Guru', waktu:'5 hari lalu', dibaca:true, dari:'Admin' },
+];
+
+let overtimeRequests = [
+  { id:1, name:'Siti Rahma', tgl:'2026-08-04', mulai:'17:15', selesai:'19:00', keterangan:'Menyelesaikan laporan kegiatan bulanan', jam:1.75, status:'Disetujui', diajukan:'4 Agu 2026' },
+  { id:2, name:'Siti Rahma', tgl:'2026-07-29', mulai:'17:00', selesai:'18:30', keterangan:'Rapat persiapan tahun ajaran baru', jam:1.5, status:'Menunggu', diajukan:'29 Jul 2026' },
+];
+
+let leaveRequests = [
+  { id:1, name:'Dewi Lestari', jenis:'Sakit', mulai:'5 Agu 2026', selesai:'5 Agu 2026', alasan:'Demam, perlu istirahat', status:'Menunggu', diajukan:'07:20' },
+  { id:2, name:'Siti Rahma', jenis:'Cuti', mulai:'30 Jul 2026', selesai:'30 Jul 2026', alasan:'Acara keluarga', status:'Disetujui', diajukan:'25 Jul 2026' },
+  { id:3, name:'Rian Hidayat', jenis:'Izin', mulai:'2 Agu 2026', selesai:'3 Agu 2026', alasan:'Urusan keluarga di luar kota', status:'Ditolak', diajukan:'1 Agu 2026' },
+];
+
+function go(screen){ state.screen = screen; render(); }
+function setRole(r){ state.loginRole = r; state.loginError = null; render(); }
+function doLogin(){
+  if(state.loginRole === 'karyawan'){
+    const acc = employees[0]; // akun demo karyawan yang login: Siti Rahma
+    if(acc && !acc.active){
+      state.loginError = 'Akun Anda nonaktif. Silakan hubungi Admin/HRD untuk mengaktifkan kembali.';
+      render();
+      return;
+    }
+  }
+  state.loginError = null;
+  state.role = state.loginRole;
+  go(state.role === 'admin' ? 'admin-home' : 'emp-home');
+}
+function doLogout(){ state.loginError = null; go('login'); }
+function punchIn(){
+  const t = new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+  if(!state.absenStatus.masuk){ state.absenStatus.masuk = t; }
+  else if(!state.absenStatus.keluar){ state.absenStatus.keluar = t; }
+}
+function setVerifyMethod(m){ state.verifyMethod = m; render(); }
+function toggleDark(){
+  state.darkMode = !state.darkMode;
+  document.querySelector('.screen').classList.toggle('dark', state.darkMode);
+  render();
+}
+function confirmVerify(){
+  punchIn();
+  state.screen = 'emp-confirm';
+  render();
+}
+function methodLabel(m){
+  return { selfie:'Selfie + GPS', qr:'QR Code', rfid:'NFC / RFID', finger:'Fingerprint' }[m];
+}
+function setIzinJenis(j){ state.izinJenis = j; render(); }
+function submitIzin(){
+  const mulai = document.getElementById('izinMulai')?.value || '5 Agu 2026';
+  const selesai = document.getElementById('izinSelesai')?.value || mulai;
+  const alasan = document.getElementById('izinAlasan')?.value || '(tidak diisi)';
+  const req = { id:Date.now(), name:'Siti Rahma', jenis:state.izinJenis, mulai, selesai, alasan, status:'Menunggu', diajukan:'Baru saja' };
+  leaveRequests.unshift(req);
+  state.lastIzin = req;
+  state.screen = 'emp-izin-confirm';
+  render();
+}
+function approveLeave(id, status){
+  const r = leaveRequests.find(r=>r.id===id);
+  if(r) r.status = status;
+  render();
+}
+function leaveBadgeColor(status){
+  return { 'Menunggu':'warning', 'Disetujui':'success', 'Ditolak':'danger' }[status] || 'muted';
+}
+
+function hitungJamLembur(mulai,selesai){
+  const [h1,mi1] = mulai.split(':').map(Number);
+  const [h2,mi2] = selesai.split(':').map(Number);
+  let diff = (h2*60+mi2) - (h1*60+mi1);
+  if(diff < 0) diff += 24*60;
+  return Math.round((diff/60)*10)/10;
+}
+function submitLembur(){
+  const tgl = document.getElementById('lemburTgl')?.value || '2026-08-05';
+  const mulai = document.getElementById('lemburMulai')?.value || '17:00';
+  const selesai = document.getElementById('lemburSelesai')?.value || '18:00';
+  const keterangan = document.getElementById('lemburKet')?.value || '(tidak diisi)';
+  const jam = hitungJamLembur(mulai, selesai);
+  const req = { id:Date.now(), name:'Siti Rahma', tgl, mulai, selesai, keterangan, jam, status:'Menunggu', diajukan:'Baru saja' };
+  overtimeRequests.unshift(req);
+  state.lastLembur = req;
+  state.screen = 'emp-lembur-confirm';
+  render();
+}
+function totalJamLembur(status){
+  return overtimeRequests.filter(r=>r.name==='Siti Rahma' && r.status===status).reduce((sum,r)=>sum+r.jam,0).toFixed(1);
+}
+function bukaUbahSandi(){ state.sandiError = null; go('emp-ubah-sandi'); }
+function kirimResetSandi(){ state.screen = 'lupa-sandi-confirm'; render(); }
+function unduhSlipGaji(){ state.screen = 'emp-slip-gaji-confirm'; render(); }
+function submitUbahSandi(){
+  const lama = document.getElementById('sandiLama')?.value || '';
+  const baru = document.getElementById('sandiBaru')?.value || '';
+  const konfirmasi = document.getElementById('sandiKonfirmasi')?.value || '';
+  if(!lama || !baru || !konfirmasi){
+    state.sandiError = 'Semua kolom wajib diisi.';
+    render();
+    return;
+  }
+  if(baru.length < 8){
+    state.sandiError = 'Kata sandi baru minimal 8 karakter.';
+    render();
+    return;
+  }
+  if(baru !== konfirmasi){
+    state.sandiError = 'Konfirmasi kata sandi baru tidak cocok.';
+    render();
+    return;
+  }
+  state.sandiError = null;
+  state.screen = 'emp-ubah-sandi-confirm';
+  render();
+}
+
+function setNotifKategori(k){ state.notifKategori = k; render(); }
+function submitNotif(){
+  if(!state.kirimAplikasi && !state.kirimEmail && !state.kirimSms){
+    alert('Pilih minimal satu kanal pengiriman (Aplikasi, Email, atau SMS/WhatsApp).');
+    return;
+  }
+  const judul = document.getElementById('notifJudul')?.value || '(tanpa judul)';
+  const isi = document.getElementById('notifIsi')?.value || '(tidak ada isi)';
+  const target = document.getElementById('notifTarget')?.value || 'Semua Guru';
+  const kanal = [];
+  if(state.kirimAplikasi) kanal.push('Aplikasi');
+  if(state.kirimEmail) kanal.push('Email');
+  if(state.kirimSms) kanal.push('SMS/WhatsApp');
+  const notif = { id:Date.now(), kategori:state.notifKategori, judul, isi, target, kanal, waktu:'Baru saja', dibaca:false, dari:'Admin' };
+  notifications.unshift(notif);
+  state.lastNotif = notif;
+  state.screen = 'admin-notif-confirm';
+  render();
+}
+function setNotifFilter(f){ state.notifFilter = f; render(); }
+function toggleKirimChannel(ch){
+  if(ch==='aplikasi') state.kirimAplikasi = !state.kirimAplikasi;
+  if(ch==='email') state.kirimEmail = !state.kirimEmail;
+  if(ch==='sms') state.kirimSms = !state.kirimSms;
+  render();
+}
+function toggleNotifRead(id){
+  const n = notifications.find(n=>n.id===id);
+  if(n){ n.dibaca = true; state.expandedNotif = state.expandedNotif===id ? null : id; }
+  render();
+}
+function notifBadgeColor(k){ return { 'Umum':'muted', 'Kebijakan':'warning', 'Acara':'success', 'Darurat':'danger' }[k] || 'muted'; }
+function notifStyle(k){
+  const map = {
+    'Umum':{ bg:'var(--primary-soft)', fg:'var(--muted)' },
+    'Kebijakan':{ bg:'var(--warning-soft)', fg:'#9A6A00' },
+    'Acara':{ bg:'var(--success-soft)', fg:'var(--success)' },
+    'Darurat':{ bg:'var(--danger-soft)', fg:'var(--danger)' },
+  };
+  return map[k] || map['Umum'];
+}
+function notifIcon(k){ return { 'Umum':ic.bell, 'Kebijakan':ic.list, 'Acara':ic.clock, 'Darurat':ic.bell }[k] || ic.bell; }
+
+function toggleAdminActive(i){
+  if(adminUsers[i].email==='admin@perusahaan.id'){ alert('Tidak dapat menonaktifkan akun admin utama yang sedang login.'); return; }
+  adminUsers[i].active = !adminUsers[i].active;
+  render();
+}
+function deleteAdmin(i){
+  if(adminUsers[i].email==='admin@perusahaan.id'){ alert('Tidak dapat menghapus akun admin utama yang sedang login.'); return; }
+  if(confirm('Hapus akun admin '+adminUsers[i].name+'? Tindakan ini tidak dapat dibatalkan.')){
+    adminUsers.splice(i,1);
+    render();
+  }
+}
+function submitAdmin(){
+  const nama = document.getElementById('adminNama')?.value || '(tanpa nama)';
+  const email = document.getElementById('adminEmail')?.value || '-';
+  const akses = Array.from(document.querySelectorAll('.admin-akses-check:checked')).map(c=>c.value).join(', ') || 'Kelola Guru';
+  adminUsers.unshift({ id:Date.now(), name:nama, email, akses, active:true });
+  state.screen = 'admin-kelola-admin';
+  render();
+}
+function submitKaryawan(){
+  const nama = document.getElementById('guruNama')?.value.trim();
+  if(!nama){ alert('Nama guru wajib diisi.'); return; }
+  const jabatan = document.getElementById('guruJabatan')?.value.trim() || '-';
+  employees.push({ name:nama, pos:jabatan, status:'Alpha', time:'-', color:'danger', active:true });
+  state.karyawanFilter = 'Semua';
+  state.karyawanSearch = '';
+  state.screen = 'admin-karyawan';
+  render();
+}function togglePeriodePicker(){ state.showPeriodePicker = !state.showPeriodePicker; render(); }
+function terapkanPeriode(){
+  const p = document.getElementById('periodeSelect')?.value || state.laporanPeriode;
+  state.laporanPeriode = p;
+  state.showPeriodePicker = false;
+  render();
+}
+function unduhLaporan(){
+  state.screen = 'admin-laporan-unduh-confirm';
+  render();
+}
+function adminRow(a,i){
+  return `<div class="card" style="opacity:${a.active?1:.6};">
+    <div class="row between">
+      <div class="row gap10">
+        <div style="width:36px;height:36px;border-radius:10px;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:12px;color:var(--primary);">${a.name.split(' ').map(n=>n[0]).slice(0,2).join('')}</div>
+        <div>
+          <div style="font-weight:700; font-size:13px;">${a.name}</div>
+          <div class="muted" style="font-size:11px;">${a.email}</div>
+        </div>
+      </div>
+      <span class="badge badge-${a.active?'success':'danger'}">${a.active?'Aktif':'Nonaktif'}</span>
+    </div>
+    <div class="muted" style="font-size:11px; margin-top:8px; padding-top:8px; border-top:1px solid var(--border); text-align:left;">${a.akses}</div>
+    <div class="row between" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
+      <div class="row gap8">
+        <button onclick="toggleAdminActive(${i})" class="toggle" style="background:${a.active?'var(--accent)':'var(--border)'};">
+          <span class="knob" style="left:${a.active?'22px':'2px'};"></span>
+        </button>
+        <span class="muted" style="font-size:11px;">${a.active?'Aktif':'Nonaktif'}</span>
+      </div>
+      <button onclick="deleteAdmin(${i})" style="width:28px;height:28px;border-radius:8px;border:none;background:var(--danger-soft);color:var(--danger);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;">
+        <span style="width:15px;height:15px;">${ic.trash}</span>
+      </button>
+    </div>
+  </div>`;
+}
+
+/* ============ ICONS ============ */
+const ic = {
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>',
+  list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg>',
+  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg>',
+  users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><circle cx="17" cy="8.5" r="2.6"/><path d="M15.7 14.6c2.6.5 4.3 2.3 4.3 5.4"/></svg>',
+  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>',
+  bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
+  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>',
+  loc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.6 7-11.5A7 7 0 0 0 5 9.5C5 14.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.3"/></svg>',
+  cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13.5" r="3.4"/></svg>',
+  logout:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>',
+  qr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M17 20h3v-3"/></svg>',
+  nfc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 0 8"/><path d="M9.5 5.5a10 10 0 0 1 0 13"/><circle cx="16" cy="12" r="2" fill="currentColor" stroke="none"/></svg>',
+  finger:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a7 7 0 0 0-7 7v2a9 9 0 0 0 3 6.7"/><path d="M12 3a7 7 0 0 1 7 7v3c0 1-.1 2-.4 3"/><path d="M8 10a4 4 0 0 1 8 0v2c0 3-1 5.5-3 7.3"/><path d="M8 14c0 2.5 1 4.7 2.7 6.3"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>',
+  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg>',
+};
+
+/* ============ RENDER ============ */
+function render(){
+  document.getElementById('app').innerHTML = screens[state.screen] ? screens[state.screen]() : '';
+  document.getElementById('bottomnav').innerHTML = navFor(state.screen);
+}
+
+function navFor(screen){
+  if(state.screen === 'login' || state.screen === 'register' || state.screen === 'lupa-sandi' || state.screen === 'lupa-sandi-confirm') return '';
+  if(state.role === 'admin'){
+    const items = [
+      {id:'admin-home', label:'Beranda', icon:ic.home},
+      {id:'admin-karyawan', label:'Guru', icon:ic.users},
+      {id:'admin-laporan', label:'Laporan', icon:ic.chart},
+      {id:'admin-profil', label:'Profil', icon:ic.user},
+    ];
+    return `<div class="bottomnav">${items.map(i=>navItem(i)).join('')}</div>`;
+  } else {
+    const items = [
+      {id:'emp-home', label:'Beranda', icon:ic.home},
+      {id:'emp-absen', label:'Absen', icon:ic.clock},
+      {id:'emp-riwayat', label:'Riwayat', icon:ic.list},
+      {id:'emp-profil', label:'Profil', icon:ic.user},
+    ];
+    return `<div class="bottomnav">${items.map(i=>navItem(i)).join('')}</div>`;
+  }
+}
+function navItem(i){
+  return `<button class="navitem ${state.screen===i.id?'active':''}" onclick="go('${i.id}')">${i.icon}<span>${i.label}</span></button>`;
+}
+
+/* ============ SCREENS ============ */
+const screens = {
+
+  login: () => `
+    <div style="height:100%; display:flex; flex-direction:column; justify-content:center; padding-top:10px;">
+      <div style="text-align:center; margin-bottom:26px;">
+        <div style="width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));margin:0 auto 14px;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 24px -8px rgba(255,122,69,.55);">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        </div>
+        <div class="h-title" style="font-size:22px;">Absenku</div>
+        <div class="muted" style="font-size:12px; margin-top:2px;">Absensi cepat, laporan akurat</div>
+      </div>
+
+      <div class="row gap8" style="background:var(--primary-soft); padding:4px; border-radius:14px; margin-bottom:20px;">
+        <button onclick="setRole('karyawan')" class="btn" style="padding:10px; background:${state.loginRole==='karyawan'?'var(--surface)':'transparent'}; color:${state.loginRole==='karyawan'?'var(--primary)':'var(--muted)'}; box-shadow:${state.loginRole==='karyawan'?'0 2px 6px rgba(0,0,0,.08)':'none'};">Guru</button>
+        <button onclick="setRole('admin')" class="btn" style="padding:10px; background:${state.loginRole==='admin'?'var(--surface)':'transparent'}; color:${state.loginRole==='admin'?'var(--primary)':'var(--muted)'}; box-shadow:${state.loginRole==='admin'?'0 2px 6px rgba(0,0,0,.08)':'none'};">Admin</button>
+      </div>
+
+      <div class="field">
+        <label>ID Guru / Email</label>
+        <input type="text" placeholder="contoh: siti.rahma@perusahaan.id" value="${state.loginRole==='admin'?'admin@perusahaan.id':''}">
+      </div>
+      <div class="field">
+        <label>Kata Sandi</label>
+        <input type="password" placeholder="••••••••" value="••••••••">
+      </div>
+      <div class="row between" style="margin-bottom:18px; font-size:12px;">
+        <label class="row gap8 muted"><input type="checkbox" checked style="accent-color:var(--accent);"> Ingat saya</label>
+        <span style="color:var(--accent-dark); font-weight:700; cursor:pointer;" onclick="go('lupa-sandi')">Lupa sandi?</span>
+      </div>
+      ${state.loginError ? `<div class="card" style="background:var(--danger-soft); border-color:var(--danger); margin-bottom:14px; text-align:center;">
+        <span style="color:var(--danger); font-size:12px; font-weight:600;">${state.loginError}</span>
+      </div>` : ''}
+      <button class="btn btn-accent" onclick="doLogin()">Masuk sebagai ${state.loginRole==='admin'?'Admin':'Guru'}</button>
+      ${state.loginRole==='karyawan' ? `<div style="text-align:center; margin-top:14px; font-size:12px;">
+        <span class="muted">Guru baru? </span><span style="color:var(--accent-dark); font-weight:700; cursor:pointer;" onclick="go('register')">Daftar di sini</span>
+      </div>` : ''}
+      <div style="text-align:center; margin-top:16px; font-size:11px;" class="muted">Versi 2.4 · ${state.instansiNama}</div>
+    </div>
+  `,
+
+  register: () => `
+    <div style="padding-top:14px;">
+      <div style="text-align:center; margin-bottom:20px;">
+        <div class="h-title" style="font-size:18px;">Daftar Data Guru</div>
+        <div class="muted" style="font-size:12px; margin-top:2px;">Lengkapi data diri untuk membuat akun</div>
+      </div>
+
+      <div class="field">
+        <label>Nama Lengkap</label>
+        <input type="text" placeholder="contoh: Siti Rahma">
+      </div>
+      <div class="field">
+        <label>NIP / No. Induk Guru</label>
+        <input type="text" placeholder="contoh: 20260145">
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="text" placeholder="nama@perusahaan.id">
+      </div>
+      <div class="field">
+        <label>No. Telepon</label>
+        <input type="text" placeholder="08xx-xxxx-xxxx">
+      </div>
+      <div class="field">
+        <label>Departemen</label>
+        <select>
+          <option>Marketing & Komunikasi</option>
+          <option>Finance</option>
+          <option>HRD</option>
+          <option>IT</option>
+          <option>Sales</option>
+          <option>Gudang</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Jabatan</label>
+        <input type="text" placeholder="contoh: Staff Marketing">
+      </div>
+      <div class="field">
+        <label>Kata Sandi</label>
+        <input type="password" placeholder="••••••••">
+      </div>
+      <div class="field">
+        <label>Konfirmasi Kata Sandi</label>
+        <input type="password" placeholder="••••••••">
+      </div>
+
+      <button class="btn btn-accent" style="margin-bottom:10px;" onclick="go('login')">Daftar & Buat Akun</button>
+      <div style="text-align:center; font-size:12px;">
+        <span class="muted">Sudah punya akun? </span><span style="color:var(--accent-dark); font-weight:700; cursor:pointer;" onclick="go('login')">Masuk</span>
+      </div>
+    </div>
+  `,
+
+  'lupa-sandi': () => `
+    <div style="padding-top:40px;">
+      <div style="text-align:center; margin-bottom:24px;">
+        <div class="h-title" style="font-size:18px;">Lupa Kata Sandi</div>
+        <div class="muted" style="font-size:12px; margin-top:4px;">Masukkan email Anda, kami akan kirim tautan reset</div>
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="text" id="lupaSandiEmail" placeholder="nama@perusahaan.id">
+      </div>
+      <button class="btn btn-accent" style="margin-bottom:10px;" onclick="kirimResetSandi()">Kirim Tautan Reset</button>
+      <button class="btn btn-ghost" onclick="go('login')">Kembali ke Masuk</button>
+    </div>
+  `,
+
+  'lupa-sandi-confirm': () => `
+    <div style="padding-top:40px; text-align:center;">
+      <div style="width:76px; height:76px; border-radius:50%; background:var(--success-soft); color:var(--success); display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">
+        <div style="width:34px;height:34px;">${ic.check}</div>
+      </div>
+      <div class="h-title" style="font-size:17px; margin-bottom:4px;">Tautan Terkirim</div>
+      <div class="muted" style="font-size:12px; margin-bottom:20px;">Cek email Anda untuk instruksi reset kata sandi</div>
+      <button class="btn btn-primary" style="max-width:240px; margin:6px auto 0;" onclick="go('login')">Kembali ke Masuk</button>
+    </div>
+  `,
+
+  /* ================= KARYAWAN ================= */
+  'emp-home': () => `
+    <div style="padding-top:6px;">
+      <div class="row between" style="margin-bottom:18px;">
+        <div class="row gap12">
+          <div style="width:42px;height:42px;border-radius:12px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;">SR</div>
+          <div>
+            <div style="font-size:11px;" class="muted">Selamat pagi,</div>
+            <div class="h-title" style="font-size:15px;">Siti Rahma</div>
+          </div>
+        </div>
+        <div onclick="go('emp-notifikasi')" style="width:38px;height:38px;border-radius:12px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--primary); cursor:pointer; position:relative;">${ic.bell}${notifications.filter(n=>!n.dibaca).length ? `<span style="position:absolute; top:-4px; right:-4px; min-width:16px; height:16px; padding:0 4px; border-radius:8px; background:var(--danger); color:#fff; font-size:9px; font-weight:800; display:flex; align-items:center; justify-content:center; font-family:var(--font-display);">${notifications.filter(n=>!n.dibaca).length}</span>` : ''}</div>
+      </div>
+
+      <div class="card" style="background:linear-gradient(135deg,var(--primary),#2A3B63); color:#fff; border:none; margin-bottom:16px;">
+        <div class="row between">
+          <div>
+            <div style="font-size:11px; opacity:.75;">Rabu, 5 Agustus 2026</div>
+            <div style="font-family:var(--font-display); font-size:28px; font-weight:800; margin-top:4px;" id="liveClock">09:41</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="badge" style="background:rgba(255,255,255,.15); color:#fff;">${state.absenStatus.keluar? 'Selesai Kerja' : state.absenStatus.masuk ? 'Sedang Bekerja' : 'Belum Absen'}</div>
+          </div>
+        </div>
+        <div class="row between" style="margin-top:16px;">
+          <div>
+            <div style="font-size:10px; opacity:.7;">JAM MASUK</div>
+            <div style="font-family:var(--font-display); font-weight:700;">${state.absenStatus.masuk || '—'}</div>
+          </div>
+          <div>
+            <div style="font-size:10px; opacity:.7;">JAM KELUAR</div>
+            <div style="font-family:var(--font-display); font-weight:700;">${state.absenStatus.keluar || '—'}</div>
+          </div>
+          <button onclick="go('emp-absen')" class="btn" style="width:auto; background:var(--accent); padding:10px 16px; font-size:12px;">Absen →</button>
+        </div>
+      </div>
+
+      <div class="row between" style="margin-bottom:10px;">
+        <div class="h-title" style="font-size:13px;">Menu Cepat</div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:18px;">
+        ${quickMenu(ic.list,'Riwayat','emp-riwayat')}
+        ${quickMenu(ic.chart,'Slip Gaji','emp-slip-gaji')}
+        ${quickMenu(ic.clock,'Lembur','emp-lembur')}
+        ${quickMenu(ic.user,'Izin/Cuti','emp-izin')}
+        ${quickMenu(ic.loc,'Lokasi Kantor','emp-lokasi')}
+        ${quickMenu(ic.bell,'Pengumuman','emp-notifikasi', notifications.filter(n=>!n.dibaca).length || null)}
+      </div>
+
+      <div class="row between" style="margin-bottom:10px;">
+        <div class="h-title" style="font-size:13px;">Ringkasan Bulan Ini</div>
+      </div>
+      <div class="row gap10" style="margin-bottom:24px;">
+        ${statPill('20','Hadir','success')}
+        ${statPill('2','Terlambat','warning')}
+        ${statPill('1','Izin','muted')}
+        ${statPill('0','Alpha','danger')}
+      </div>
+    </div>
+  `,
+
+  'emp-absen': () => `
+    <div style="padding-top:6px; text-align:center;">
+      <div class="h-title" style="font-size:16px; margin-bottom:4px;">Absen Kehadiran</div>
+      <div class="muted" style="font-size:12px; margin-bottom:14px;">Pilih metode verifikasi</div>
+
+      <div class="row gap8" style="margin-bottom:16px;">
+        ${methodChip('selfie','Selfie+GPS',ic.cam)}
+        ${methodChip('qr','QR Code',ic.qr)}
+        ${methodChip('rfid','NFC/RFID',ic.nfc)}
+        ${methodChip('finger','Fingerprint',ic.finger)}
+      </div>
+
+      <div class="card" style="padding:0; overflow:hidden; margin-bottom:16px;">
+        <div style="height:150px; background:repeating-linear-gradient(45deg,#DDE3F0,#DDE3F0 10px,#E7EBF5 10px,#E7EBF5 20px); display:flex; align-items:center; justify-content:center; color:var(--muted);">
+          ${ {selfie:ic.cam, qr:ic.qr, rfid:ic.nfc, finger:ic.finger}[state.verifyMethod] }
+        </div>
+        <div class="row gap8" style="padding:12px; justify-content:center; color:var(--muted); font-size:12px;">
+          ${ic.loc} <span>Kantor Pusat — dalam radius 50m</span>
+        </div>
+      </div>
+
+      <div style="position:relative; width:180px; height:180px; margin:20px auto;">
+        <div style="position:absolute; inset:0; border-radius:50%; background:conic-gradient(var(--accent) ${state.absenStatus.masuk?60:0}%, var(--accent-soft) 0);"></div>
+        <div style="position:absolute; inset:10px; border-radius:50%; background:var(--surface); display:flex; align-items:center; justify-content:center; flex-direction:column;">
+          <div style="font-family:var(--font-display); font-size:26px; font-weight:800; color:var(--primary);" id="liveClock2">09:41</div>
+          <div class="muted" style="font-size:11px;">Rabu, 5 Agu</div>
+        </div>
+      </div>
+
+      <button class="btn btn-accent" style="max-width:240px; margin:0 auto 10px;" onclick="go('emp-verify')" ${state.absenStatus.masuk && state.absenStatus.keluar ? 'disabled' : ''}>
+        ${!state.absenStatus.masuk ? 'Lanjut Absen Masuk' : !state.absenStatus.keluar ? 'Lanjut Absen Keluar' : 'Absensi Hari Ini Selesai'}
+      </button>
+      <div class="muted" style="font-size:11px;">Masuk: ${state.absenStatus.masuk||'—'} &nbsp;·&nbsp; Keluar: ${state.absenStatus.keluar||'—'}</div>
+    </div>
+  `,
+
+  'emp-verify': () => `
+    <div style="padding-top:6px; text-align:center;">
+      <div class="h-title" style="font-size:16px; margin-bottom:4px;">Verifikasi · ${methodLabel(state.verifyMethod)}</div>
+      <div class="muted" style="font-size:12px; margin-bottom:18px;">
+        ${state.verifyMethod==='selfie' ? 'Posisikan wajah Anda di dalam bingkai' : ''}
+        ${state.verifyMethod==='qr' ? 'Arahkan kamera ke QR kantor' : ''}
+        ${state.verifyMethod==='rfid' ? 'Tempelkan kartu ke pembaca NFC/RFID' : ''}
+        ${state.verifyMethod==='finger' ? 'Tempelkan jari pada sensor' : ''}
+      </div>
+
+      <div style="width:200px; height:200px; margin:0 auto 20px; border-radius:${state.verifyMethod==='selfie'?'50%':'24px'}; background:${state.verifyMethod==='selfie'?'repeating-linear-gradient(45deg,#DDE3F0,#DDE3F0 10px,#E7EBF5 10px,#E7EBF5 20px)':'var(--primary-soft)'}; display:flex; align-items:center; justify-content:center; color:var(--accent-dark); border:3px solid var(--accent); position:relative;">
+        <div style="width:64px; height:64px;">${ {selfie:ic.cam, qr:ic.qr, rfid:ic.nfc, finger:ic.finger}[state.verifyMethod] }</div>
+      </div>
+
+      <div class="row gap8" style="justify-content:center; color:var(--muted); font-size:12px; margin-bottom:20px;">
+        ${ic.loc} <span>Lokasi terverifikasi · Kantor Pusat</span>
+      </div>
+
+      <button class="btn btn-accent" style="max-width:240px; margin:0 auto 10px;" onclick="confirmVerify()">Verifikasi Sekarang</button>
+      <button class="btn btn-ghost" style="max-width:240px; margin:0 auto;" onclick="go('emp-absen')">Batal</button>
+    </div>
+  `,
+
+  'emp-confirm': () => `
+    <div style="padding-top:20px; text-align:center;">
+      <div style="width:76px; height:76px; border-radius:50%; background:var(--success-soft); color:var(--success); display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">
+        <div style="width:34px;height:34px;">${ic.check}</div>
+      </div>
+      <div class="h-title" style="font-size:17px; margin-bottom:4px;">Absen Berhasil</div>
+      <div class="muted" style="font-size:12px; margin-bottom:20px;">Terverifikasi via ${methodLabel(state.verifyMethod)}</div>
+
+      ${state.verifyMethod==='selfie' ? `
+      <div style="width:120px; height:120px; margin:0 auto 16px; border-radius:20px; background:repeating-linear-gradient(45deg,#DDE3F0,#DDE3F0 10px,#E7EBF5 10px,#E7EBF5 20px); display:flex; align-items:center; justify-content:center; color:var(--muted); border:2px solid var(--success);">
+        ${ic.cam}
+      </div>` : ''}
+
+      <div class="card" style="text-align:left; margin-bottom:10px;">
+        ${profileRow('Waktu', state.absenStatus.keluar || state.absenStatus.masuk || '—')}
+        ${profileRow('Jenis', state.absenStatus.keluar ? 'Absen Keluar' : 'Absen Masuk')}
+        ${profileRow('Lokasi', 'Kantor Pusat (dalam radius)')}
+      </div>
+
+      <button class="btn btn-primary" style="max-width:240px; margin:6px auto 0;" onclick="go('emp-home')">Selesai</button>
+    </div>
+  `,
+
+  'emp-lokasi': () => `
+    <div style="padding-top:6px;">
+      <div class="h-title" style="font-size:16px; margin-bottom:4px;">Lokasi Kantor</div>
+      <div class="muted" style="font-size:12px; margin-bottom:14px;">Titik absen (geofencing) yang terdaftar</div>
+
+      <div class="card" style="padding:0; overflow:hidden; margin-bottom:16px;">
+        <div style="height:140px; background:repeating-linear-gradient(45deg,#DDE3F0,#DDE3F0 10px,#E7EBF5 10px,#E7EBF5 20px); display:flex; align-items:center; justify-content:center; color:var(--muted);">
+          <div style="width:36px;height:36px;">${ic.loc}</div>
+        </div>
+      </div>
+
+      <div class="card row between" style="margin-bottom:10px; border-color:var(--success);">
+        <div class="row gap10">
+          <div style="width:36px;height:36px;border-radius:10px;background:var(--success-soft);display:flex;align-items:center;justify-content:center;color:var(--success);"><span style="width:18px;height:18px;">${ic.loc}</span></div>
+          <div>
+            <div style="font-weight:700; font-size:13px;">Kantor Pusat</div>
+            <div class="muted" style="font-size:11px;">Jl. Sudirman No. 45, Jakarta · Radius 50m</div>
+          </div>
+        </div>
+        <span class="badge badge-success">Dalam Radius</span>
+      </div>
+
+      <div class="card row between" style="margin-bottom:10px;">
+        <div class="row gap10">
+          <div style="width:36px;height:36px;border-radius:10px;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;color:var(--primary);"><span style="width:18px;height:18px;">${ic.loc}</span></div>
+          <div>
+            <div style="font-weight:700; font-size:13px;">Cabang Bekasi</div>
+            <div class="muted" style="font-size:11px;">Jl. Ahmad Yani No. 12, Bekasi · Radius 75m</div>
+          </div>
+        </div>
+        <span class="badge badge-muted">12.4 km</span>
+      </div>
+
+      <div class="card row between" style="margin-bottom:16px;">
+        <div class="row gap10">
+          <div style="width:36px;height:36px;border-radius:10px;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;color:var(--primary);"><span style="width:18px;height:18px;">${ic.loc}</span></div>
+          <div>
+            <div style="font-weight:700; font-size:13px;">Cabang Tangerang</div>
+            <div class="muted" style="font-size:11px;">Jl. MH Thamrin No. 8, Tangerang · Radius 50m</div>
+          </div>
+        </div>
+        <span class="badge badge-muted">18.1 km</span>
+      </div>
+
+      <div class="card" style="text-align:left; margin-bottom:10px;">
+        <div class="muted" style="font-size:11px;">Status GPS Anda saat ini</div>
+        <div class="row gap8" style="margin-top:8px; color:var(--success); font-size:12px; font-weight:700;"><span style="width:16px;height:16px;">${ic.loc}</span> Aktif · akurasi ±8m</div>
+      </div>
+      <div class="muted" style="font-size:10.5px; text-align:center; line-height:1.5;">Maksimal 3 titik lokasi terdaftar per cabang. Absen hanya berhasil jika Anda berada di dalam radius salah satu titik.</div>
+    </div>
+  `,
+
+  'emp-izin': () => `
+    <div style="padding-top:6px;">
+      <div class="h-title" style="font-size:16px; margin-bottom:14px;">Ajukan Izin / Cuti</div>
+
+      <div class="field">
+        <label>Jenis Pengajuan</label>
+        <div class="row gap8">
+          ${['Sakit','Izin','Cuti'].map(j=>`
+            <button onclick="setIzinJenis('${j}')" class="btn" style="padding:10px; font-size:12px; background:${state.izinJenis===j?'var(--accent)':'var(--primary-soft)'}; color:${state.izinJenis===j?'#fff':'var(--primary)'};">${j}</button>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Tanggal Mulai</label>
+        <input type="date" id="izinMulai" value="2026-08-05">
+      </div>
+      <div class="field">
+        <label>Tanggal Selesai</label>
+        <input type="date" id="izinSelesai" value="2026-08-05">
+      </div>
+      <div class="field">
+        <label>Alasan</label>
+        <textarea id="izinAlasan" rows="3" style="border:1.5px solid var(--border); border-radius:12px; padding:12px 14px; font-size:13px; font-family:var(--font-body); background:var(--surface); outline:none; color:var(--ink); resize:none;" placeholder="Jelaskan alasan pengajuan..."></textarea>
+      </div>
+      <div class="field">
+        <label>Lampiran Bukti (opsional)</label>
+        <div class="card" style="text-align:center; padding:18px; color:var(--muted); font-size:12px; cursor:pointer; border-style:dashed;">
+          ${ic.cam} <div style="margin-top:6px;">Unggah surat dokter / dokumen pendukung</div>
+        </div>
+      </div>
+
+      <button class="btn btn-accent" style="margin-bottom:18px;" onclick="submitIzin()">Ajukan Sekarang</button>
+
+      <div class="row between" style="margin-bottom:10px;">
+        <div class="h-title" style="font-size:13px;">Riwayat Pengajuan Saya</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px; padding-bottom:10px;">
+        ${leaveRequests.filter(r=>r.name==='Siti Rahma').map(r=>`
+          <div class="card row between">
+            <div>
+              <div style="font-weight:700; font-size:13px;">${r.jenis} · ${r.mulai}${r.mulai!==r.selesai ? ' – '+r.selesai : ''}</div>
+              <div class="muted" style="font-size:11px; margin-top:2px;">${r.alasan}</div>
+            </div>
+            <span class="badge badge-${leaveBadgeColor(r.status)}">${r.status}</span>
+          </div>
+        `).join('') || `<div class="muted" style="font-size:12px; text-align:center;">Belum ada pengajuan.</div>`}
+      </div>
+    </div>
+  `,
+
+  'emp-izin-confirm': () => `
+    <div style="padding-top:24px; text-align:center;">
+      <div style="width:76px; height:76px; border-radius:50%; background:var(--warning-soft); color:#9A6A00; display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">
+        <div style="width:34px;height:34px;">${ic.clock}</div>
+      </div>
+      <div class="h-title" style="font-size:17px; margin-bottom:4px;">Pengajuan Terkirim</div>
+      <div class="muted" style="font-size:12px; margin-bottom:20px;">Menunggu persetujuan Admin/HRD</div>
+
+      <div class="card" style="text-align:left; margin-bottom:10px;">
+        ${profileRow('Jenis', state.lastIzin?.jenis || '—')}
+        ${profileRow('Tanggal', (state.lastIzin?.mulai || '—') + (state.lastIzin && state.lastIzin.mulai!==state.lastIzin.selesai ? ' – '+state.lastIzin.selesai : ''))}
+        ${profileRow('Alasan', state.lastIzin?.alasan || '—')}
+      </div>
+
+      <button class="btn btn-primary" style="max-width:240px; margin:6px auto 0;" onclick="go('emp-home')">Selesai</button>
+    </div>
+  `,
+
+  'emp-lembur': () => `
+    <div style="padding-top:6px;">
+      <div class="h-title" style="font-size:16px; margin-bottom:14px;">Pengajuan Lembur</div>
+
+      <div class="field">
+        <label>Tanggal</label>
+        <input type="date" id="lemburTgl" value="2026-08-05">
+      </div>
+      <div class="row gap8">
+        <div class="field" style="flex:1;">
+          <label>Jam Mulai</label>
+          <input type="time" id="lemburMulai" value="17:00">
+        </div>
+        <div class="field" style="flex:1;">
+          <label>Jam Selesai</label>
+          <input type="time" id="lemburSelesai" value="18:00">
+        </div>
+      </div>
+      <div class="field">
+        <label>Keterangan</label>
+        <textarea id="lemburKet" rows="3" style="border:1.5px solid var(--border); border-radius:12px; padding:12px 14px; font-size:13px; font-family:var(--font-body); background:var(--surface); outline:none; color:var(--ink); resize:none;" placeholder="Jelaskan kegiatan lembur..."></textarea>
+      </div>
+
+      <button class="btn btn-accent" style="margin-bottom:18px;" onclick="submitLembur()">Ajukan Lembur</button>
+
+      <div class="row between" style="margin-bottom:10px;">
+        <div class="h-title" style="font-size:13px;">Ringkasan Bulan Ini</div>
+      </div>
+      <div class="row gap10" style="margin-bottom:18px;">
+        ${statPill(totalJamLembur('Disetujui')+' jam','Disetujui','success')}
+        ${statPill(totalJamLembur('Menunggu')+' jam','Menunggu','warning')}
+      </div>
+
+      <div class="row between" style="margin-bottom:10px;">
+        <div class="h-title" style="font-size:13px;">Riwayat Pengajuan Saya</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px; padding-bottom:10px;">
+        ${overtimeRequests.filter(r=>r.name==='Siti Rahma').map(r=>`
+          <div class="card row between">
+            <div>
+              <div style="font-weight:700; font-size:13px;">${r.tgl} · ${r.mulai}–${r.selesai}</div>
+              <div class="muted" style="font-size:11px; margin-top:2px;">${r.keterangan}</div>
+              <div class="muted" style="font-size:10px; margin-top:4px;">${r.jam} jam</div>
+            </div>
+            <span class="badge badge-${leaveBadgeColor(r.status)}">${r.status}</span>
+          </div>
+        `).join('') || `<div class="muted" style="font-size:12px; text-align:center;">Belum ada pengajuan.</div>`}
+      </div>
+    </div>
+  `,
+
+  'emp-lembur-confirm': () => `
+    <div style="padding-top:24px; text-align:center;">
+      <div style="width:76px; height:76px; border-radius:50%; background:var(--warning-soft); color:#9A6A00; display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">
+        <div style="width:34px;height:34px;">${ic.clock}</div>
+      </div>
+      <div class="h-title" style="font-size:17px; margin-bottom:4px;">Pengajuan Lembur Terkirim</div>
+      <div class="muted" style="font-size:12px; margin-bottom:20px;">Menunggu persetujuan Admin/HRD</div>
+
+      <div class="card" style="text-align:left; margin-bottom:10px;">
+        ${profileRow('Tanggal', state.lastLembur?.tgl || '—')}
+        ${profileRow('Jam', (state.lastLembur?.mulai || '—') + ' – ' + (state.lastLembur?.selesai || '—'))}
+        ${profileRow('Durasi', (state.lastLembur?.jam || '—') + ' jam')}
+      </div>
+
+      <button class="btn btn-primary" style="max-width:240px; margin:6px auto 0;" onclick="go('emp-home')">Selesai</button>
+    </div>
+  `,
+
+  'emp-slip-gaji': () => `
+    <div style="padding-top:6px;">
+      <div class="h-title" style="font-size:16px; margin-bottom:4px;">Slip Gaji</div>
+      <div class="muted" style="font-size:12px; margin-bottom:14px;">Periode Juli 2026</div>
+
+      <div class="card" style="margin-bottom:14px; text-align:left;">
+        <div class="muted" style="font-size:11px; margin-bottom:10px;">Rincian Pendapatan</div>
+        ${profileRow('Gaji Pokok','Rp 6.500.000')}
+        ${profileRow('Tunjangan Kinerja','Rp 850.000')}
+        ${profileRow('Tunjangan Transport','Rp 400.000')}
+      </div>
+      <div class="card" style="margin-bottom:14px; text-align:left;">
+        <div class="muted" style="font-size:11px; margin-bottom:10px;">Potongan</div>
+        ${profileRow('BPJS Kesehatan','- Rp 130.000')}
+        ${profileRow('BPJS Ketenagakerjaan','- Rp 95.000')}
+        ${profileRow('Potongan Terlambat','- Rp 25.000')}
+      </div>
+      <div class="card" style="margin-bottom:18px; background:var(--primary); color:#fff; border:none;">
+        <div class="row between">
+          <span style="font-size:12px; opacity:.85;">Gaji Bersih (Take Home Pay)</span>
+          <span style="font-family:var(--font-display); font-weight:800; font-size:16px;">Rp 7.500.000</span>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" style="margin-bottom:10px;" onclick="unduhSlipGaji()">Unduh Slip Gaji (.pdf)</button>
+
+      <div class="row between" style="margin-bottom:10px;">
+        <div class="h-title" style="font-size:13px;">Riwayat Slip Gaji</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px; padding-bottom:10px;">
+        ${['Juli 2026','Juni 2026','Mei 2026'].map(p=>`
+          <div class="card row between">
+            <span style="font-weight:700; font-size:13px;">${p}</span>
+            <span style="color:var(--accent-dark); font-size:11px; font-weight:700; cursor:pointer;" onclick="unduhSlipGaji()">Unduh</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `,
+
+  'emp-slip-gaji-confirm': () => `
+    <div style="padding-top:24px; text-align:center;">
+      <div style="width:76px; height:76px; border-radius:50%; background:var(--success-soft); color:var(--success); display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">
+        <div style="width:34px;height:34px;">${ic.check}</div>
+      </div>
+      <div class="h-title" style="font-size:17px; margin-bottom:4px;">Slip Gaji Siap Diunduh</div>
+      <div class="muted" style="font-size:12px; margin-bottom:20px;">File telah dibuat dan tersimpan di perangkat</div>
+
+      <div class="card" style="text-align:left; margin-bottom:10px;">
+        ${profileRow('Nama File','Slip_Gaji_Juli_2026.pdf')}
+        ${profileRow('Periode','Juli 2026')}
+        ${profileRow('Ukuran','86 KB')}
+      </div>
+
+      <button class="btn btn-primary" style="max-width:240px; margin:6px auto 0;" onclick="go('emp-slip-gaji')">Selesai</button>
+    </div>
+  `,
+
+  'emp-riwayat': () => `
+    <div style="padding-top:6px;">
+      <div class="h-title" style="font-size:16px; margin-bottom:14px;">Riwayat Absensi</div>
+      <div class="row gap8" style="margin-bottom:16px;">
+        <select style="flex:1; border:1.5px solid var(--border); border-radius:12px; padding:10px; font-size:12px; background:var(--surface);"><option>Agustus 2026</option><option>Juli 2026</option></select>
+        <select style="flex:1; border:1.5px solid var(--border); border-radius:12px; padding:10px; font-size:12px; background:var(--surface);"><option>Semua Status</option></select>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px; padding-bottom:10px;">
+        ${history.map(h=>`
+          <div class="card row between">
+            <div>
+              <div style="font-weight:700; font-size:13px;">${h.tgl}</div>
+              <div class="muted" style="font-size:11px; margin-top:2px;">Masuk ${h.masuk} · Keluar ${h.keluar}</div>
+            </div>
+            <span class="badge badge-${h.color}">${h.status}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `,
+
+  'emp-profil': () => `
+    <div style="padding-top:6px; text-align:center;">
+      <div style="width:76px;height:76px;border-radius:20px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:24px;margin:6px auto 12px;">SR</div>
+      <div class="h-title" style="font-size:16px;">Siti Rahma</div>
+      <div class="muted" style="font-size:12px; margin-bottom:18px;">Staff Marketing · NIK 20210143</div>
+
+      ${profileRow('Email','siti.rahma@perusahaan.id')}
+      ${profileRow('No. Telepon','0812-3456-7890')}
+      ${profileRow('Departemen','Marketing & Komunikasi')}
+      ${profileRow('Tanggal Bergabung','12 Feb 2021')}
+      <div class="card row between" style="margin-bottom:10px; text-align:left;">
+        <span class="muted" style="font-size:12px;">Mode Gelap</span>
+        <button onclick="toggleDark()" class="toggle" style="background:${state.darkMode?'var(--accent)':'var(--border)'};">
+          <span class="knob" style="left:${state.darkMode?'22px':'2px'};"></span>
+        </button>
+      </div>
+      <div style="margin-top:8px;"></div>
+      <button class="btn btn-ghost" style="margin-bottom:10px;" onclick="bukaUbahSandi()">Ubah Kata Sandi</button>
+      <button class="btn" style="background:var(--danger-soft); color:var(--danger);" onclick="doLogout()">${'Keluar Akun'}</button>
+    </div>
+  `,
+
+  'emp-ubah-sandi': () => `
+    <div style="padding-top:6px;">
+      <div class="h-title" style="font-size:16px; margin-bottom:4px;">Ubah Kata Sandi</div>
+      <div class="muted" style="font-size:12px; margin-bottom:18px;">Gunakan kata sandi yang kuat dan mudah diingat</div>
+
+      <div class="field">
+        <label>Kata Sandi Lama</label>
+        <input type="password" id="sandiLama" placeholder="••••••••">
+      </div>
+      <div class="field">
+        <label>Kata Sandi Baru</label>
+        <input type="password" id="sandiBaru" placeholder="Minimal 8 karakter">
+      </div>
+      <div class="field">
+        <label>Konfirmasi Kata Sandi Baru</label>
+        <input type="password" id="sandiKonfirmasi" placeholder="Ulangi kata sandi baru">
+      </div>
+
+      ${state.sandiError ? `<div class="card" style="background:var(--danger-soft); border-color:var(--danger); margin-bottom:14px; text-align:center;">
+        <span style="color:var(--danger); font-size:12px; font-weight:600;">${state.sandiError}</span>
+      </div>` : ''}
+
+      <button class="btn btn-accent" style="margin-bottom:10px;" onclick="submitUbahSandi()">Simpan Kata Sandi Baru</button>
+      <button class="btn btn-ghost" onclick="go('emp-profil')">Batal</button>
+    </div>
+  `,
+
+  'emp-ubah-sandi-confirm': () => `
+    <div style="padding-top:24px; text-align:center;">
+      <div style="width:76px; height:76px; border-radius:50%; background:var(--success-soft); color:var(--success); display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">
+        <div style="width:34px;height:34px;">${ic.check}</div>
+      </div>
+      <div class="h-title" style="font-size:17px; margin-bottom:4px;">Kata Sandi Diperbarui</div>
+      <div class="muted" style="font-size:12px; margin-bottom:20px;">Gunakan kata sandi baru Anda saat masuk berikutnya</div>
+
+      <button class="btn btn-primary" style="max-width:240px; margin:6px auto 0;" onclick="go('emp-profil')">Selesai</button>
+    </div>
+  `,
+
+  /* ================= ADMIN ================= */
+  'admin-home': () => `
+    <div style="padding-top:6px;">
+      <div class="row between" style="margin-bottom:18px;">
+        <div>
+          <div style="font-size:11px;" class="muted">Dashboard Admin</div>
+          <div class="h-title" style="font-size:15px;">Rabu, 5 Agustus 2026</div>
+        </div>
+        <div onclick="go('admin-notifikasi')" style="width:38px;height:38px;border-radius:12px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--primary); cursor:pointer; position:relative;">${ic.bell}<span style="position:absolute; top:-4px; right:-4px; min-width:16px; height:16px; padding:0 4px; border-radius:8px; background:var(--accent); color:#fff; font-size:9px; font-weight:800; display:flex; align-items:center; justify-content:center; font-family:var(--font-display);">${notifications.length}</span></div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:18px;">
+        ${statCard('42','Hadir','success')}
+        ${statCard('5','Terlambat','warning')}
+        ${statCard('3','Izin/Cuti','muted')}
+        ${statCard('1','Alpha','danger')}
+      </div>
+
+      <div class="row between" style="margin-bottom:10px;">
+        <div class="h-title" style="font-size:13px;">Perlu Persetujuan</div>
+        <span style="color:var(--accent-dark); font-size:11px; font-weight:700; cursor:pointer;" onclick="go('admin-izin')">Lihat semua</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:18px;">
+        ${leaveRequests.filter(r=>r.status==='Menunggu').length ? leaveRequests.filter(r=>r.status==='Menunggu').map(r=>`
+        <div class="card row between" style="cursor:pointer;" onclick="go('admin-izin')">
+          <div class="row gap10">
+            <div style="width:36px;height:36px;border-radius:10px;background:var(--warning-soft);display:flex;align-items:center;justify-content:center;color:#9A6A00;">${ic.clock}</div>
+            <div>
+              <div style="font-weight:700; font-size:13px;">Pengajuan ${r.jenis} — ${r.name}</div>
+              <div class="muted" style="font-size:11px;">${r.mulai}${r.mulai!==r.selesai?' – '+r.selesai:''} · Diajukan ${r.diajukan}</div>
+            </div>
+          </div>
+        </div>`).join('') : `<div class="muted" style="font-size:12px; text-align:center;">Tidak ada pengajuan menunggu.</div>`}
+      </div>
+
+      <div class="row between" style="margin-bottom:10px;">
+        <div class="h-title" style="font-size:13px;">Aktivitas Terbaru</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        ${employees.slice(0,4).map(e=>employeeRow(e)).join('')}
+      </div>
+    </div>
+  `,
+
+  'admin-izin': () => `
+    <div style="padding-top:6px;">
+      <div class="h-title" style="font-size:16px; margin-bottom:14px;">Persetujuan Izin / Cuti</div>
+      <div class="row gap8" style="margin-bottom:14px; overflow-x:auto;">
+        ${izinFilterBadge('Semua', leaveRequests.length, 'primary')}
+        ${izinFilterBadge('Menunggu', leaveRequests.filter(r=>r.status==='Menunggu').length, 'warning')}
+        ${izinFilterBadge('Disetujui', leaveRequests.filter(r=>r.status==='Disetujui').length, 'success')}
+        ${izinFilterBadge('Ditolak', leaveRequests.filter(r=>r.status==='Ditolak').length, 'danger')}
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px; padding-bottom:10px;">
+        ${leaveRequests.filter(r=>state.izinFilter==='Semua' || r.status===state.izinFilter).length ? leaveRequests.filter(r=>state.izinFilter==='Semua' || r.status===state.izinFilter).map(r=>`
+          <div class="card">
+            <div class="row between">
+              <div>
+                <div style="font-weight:700; font-size:13px;">${r.name}</div>
+                <div class="muted" style="font-size:11px; margin-top:2px;">${r.jenis} · ${r.mulai}${r.mulai!==r.selesai?' – '+r.selesai:''}</div>
+              </div>
+              <span class="badge badge-${leaveBadgeColor(r.status)}">${r.status}</span>
+            </div>
+            <div class="muted" style="font-size:11px; margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">${r.alasan}</div>
+            ${r.status==='Menunggu' ? `
+            <div class="row gap8" style="margin-top:10px;">
+              <button class="btn" style="background:var(--success-soft); color:var(--success); padding:10px; font-size:12px;" onclick="approveLeave(${r.id},'Disetujui')">Setujui</button>
+              <button class="btn" style="background:var(--danger-soft); color:var(--danger); padding:10px; font-size:12px;" onclick="approveLeave(${r.id},'Ditolak')">Tolak</button>
+            </div>` : ''}
+          </div>
+        `).join('') : `<div class="muted" style="font-size:12px; text-align:center; padding:20px 0;">Tidak ada data untuk filter ini.</div>`}
+      </div>
+    </div>
+  `,
+
+  'admin-karyawan': () => `
+    <div style="padding-top:6px;">
+      <div class="h-title" style="font-size:16px; margin-bottom:4px;">Data Guru</div>
+      <button class="btn btn-accent" style="margin-bottom:12px;" onclick="go('admin-tambah-guru')">+ Tambah Guru</button>
+      <div class="field" style="margin-bottom:12px;">
+        <input type="text" id="karyawanSearchInput" placeholder="Cari nama guru..." value="${state.karyawanSearch}" oninput="filterKaryawan(this.value)">
+      </div>
+      <div class="row gap8" style="margin-bottom:14px; overflow-x:auto;">
+        ${karyawanFilterBadge('Semua', employees.length, 'primary')}
+        ${karyawanFilterBadge('Hadir', employees.filter(e=>e.status==='Hadir').length, 'success')}
+        ${karyawanFilterBadge('Terlambat', employees.filter(e=>e.status==='Terlambat').length, 'warning')}
+        ${karyawanFilterBadge('Alpha', employees.filter(e=>e.status==='Alpha').length, 'danger')}
+        ${karyawanFilterBadge('Aktif', employees.filter(e=>e.active).length, 'success')}
+        ${karyawanFilterBadge('Nonaktif', employees.filter(e=>!e.active).length, 'danger')}
+      </div>
+      <div id="karyawanList" style="display:flex; flex-direction:column; gap:10px; padding-bottom:10px;">
+        ${karyawanListHtml()}
+      </div>
+    </div>
+  `,
+
+  'admin-laporan': () => { const d = laporanData[state.laporanPeriode] || laporanData['Agustus 2026']; return `
+    <div style="padding-top:6px;">
+      <div class="row between" style="margin-bottom:14px;">
+        <div class="h-title" style="font-size:16px;">Laporan Kehadiran</div>
+        <span class="badge" style="background:var(--primary-soft); color:var(--primary);">${state.laporanPeriode}</span>
+      </div>
+      <div class="card" style="margin-bottom:16px;">
+        <div class="muted" style="font-size:11px; margin-bottom:10px;">Tingkat Kehadiran — ${state.laporanPeriode}</div>
+        <div style="display:flex; align-items:flex-end; gap:8px; height:100px;">
+          ${d.chart.map((v,i)=>`<div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px;">
+            <div style="width:100%; height:${v}px; background:linear-gradient(180deg,var(--accent),var(--accent-dark)); border-radius:6px 6px 2px 2px;"></div>
+            <div style="font-size:9px;" class="muted">${['S','S','R','K','J','S','M'][i]}</div>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div class="row gap10" style="margin-bottom:16px;">
+        ${statPill(d.hadir,'Kehadiran','success')}
+        ${statPill(d.telat,'Keterlambatan','warning')}
+        ${statPill(d.cuti,'Cuti Terpakai','muted')}
+      </div>
+
+      ${state.showPeriodePicker ? `
+      <div class="card" style="margin-bottom:12px; text-align:left;">
+        <div class="muted" style="font-size:11px; margin-bottom:8px;">Pilih Periode Laporan</div>
+        <select id="periodeSelect" style="width:100%; border:1.5px solid var(--border); border-radius:12px; padding:10px 12px; font-size:13px; background:var(--surface); margin-bottom:10px;">
+          ${Object.keys(laporanData).map(p=>`<option ${p===state.laporanPeriode?'selected':''}>${p}</option>`).join('')}
+        </select>
+        <button class="btn btn-accent" style="padding:10px; font-size:12px;" onclick="terapkanPeriode()">Terapkan</button>
+      </div>` : ''}
+
+      <button class="btn btn-primary" style="margin-bottom:10px;" onclick="unduhLaporan()">Unduh Laporan (.xlsx)</button>
+      <button class="btn btn-ghost" onclick="togglePeriodePicker()">${state.showPeriodePicker?'Tutup Pengaturan Periode':'Atur Periode Laporan'}</button>
+    </div>
+  `; },
+
+  'admin-laporan-unduh-confirm': () => `
+    <div style="padding-top:24px; text-align:center;">
+      <div style="width:76px; height:76px; border-radius:50%; background:var(--success-soft); color:var(--success); display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">
+        <div style="width:34px;height:34px;">${ic.check}</div>
+      </div>
+      <div class="h-title" style="font-size:17px; margin-bottom:4px;">Laporan Siap Diunduh</div>
+      <div class="muted" style="font-size:12px; margin-bottom:20px;">File telah dibuat dan tersimpan di perangkat</div>
+
+      <div class="card" style="text-align:left; margin-bottom:10px;">
+        ${profileRow('Nama File', 'Laporan_Kehadiran_'+state.laporanPeriode.replace(' ','_')+'.xlsx')}
+        ${profileRow('Periode', state.laporanPeriode)}
+        ${profileRow('Ukuran', '48 KB')}
+      </div>
+
+      <button class="btn btn-primary" style="max-width:240px; margin:6px auto 0;" onclick="go('admin-laporan')">Selesai</button>
+    </div>
+  `,
+
+  'admin-profil': () => `
+    <div style="padding-top:6px; text-align:center;">
+      <div style="width:76px;height:76px;border-radius:20px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:24px;margin:6px auto 12px;">HR</div>
+      <div class="h-title" style="font-size:16px;">Admin</div>
+      <div class="muted" style="font-size:12px; margin-bottom:18px;">Administrator Sistem</div>
+
+      ${profileRow('Email','admin@perusahaan.id')}
+      ${profileRow('Hak Akses','Kelola Guru, Laporan, Persetujuan')}
+      ${state.editInstansi ? `
+        <div class="card" style="margin-bottom:10px; text-align:left;">
+          <div class="field" style="margin-bottom:8px;">
+            <label>Nama Instansi</label>
+            <input type="text" id="instansiInput" value="${state.instansiNama}" placeholder="contoh: SMK Negeri 1 Jakarta">
+          </div>
+          <div class="row gap8">
+            <button class="btn btn-accent" style="padding:10px;" onclick="simpanInstansi()">Simpan</button>
+            <button class="btn btn-ghost" style="padding:10px;" onclick="batalEditInstansi()">Batal</button>
+          </div>
+        </div>
+      ` : `
+        <div class="card row between" style="margin-bottom:10px; text-align:left;">
+          <span class="muted" style="font-size:12px;">Instansi</span>
+          <div class="row gap8" style="align-items:center;">
+            <span style="font-weight:700; font-size:12px;">${state.instansiNama}</span>
+            <button onclick="state.editInstansi=true; render();" style="width:24px;height:24px;border-radius:8px;border:none;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;">
+              <span style="width:13px;height:13px;">${ic.edit || ic.pencil || '✎'}</span>
+            </button>
+          </div>
+        </div>
+      `}
+      <div style="margin-top:18px;"></div>
+      <button class="btn btn-ghost" style="margin-bottom:10px;" onclick="go('admin-kelola-admin')">Kelola Pengguna Admin</button>
+      <button class="btn" style="background:var(--danger-soft); color:var(--danger);" onclick="doLogout()">Keluar Akun</button>
+    </div>
+  `,
+
+  /* ================= NOTIFIKASI ================= */
+  'emp-notifikasi': () => `
+    <div style="padding-top:6px;">
+      <div class="h-title" style="font-size:16px; margin-bottom:4px;">Notifikasi & Informasi</div>
+      <div class="muted" style="font-size:12px; margin-bottom:14px;">Pengumuman dan info dari Admin/HRD</div>
+
+      <div class="row gap8" style="margin-bottom:14px; overflow-x:auto;">
+        ${['Semua','Umum','Kebijakan','Acara','Darurat'].map(f=>`
+          <span onclick="setNotifFilter('${f}')" class="badge" style="cursor:pointer; background:${state.notifFilter===f?'var(--primary)':'var(--primary-soft)'}; color:${state.notifFilter===f?'#fff':'var(--primary)'};">${f}</span>
+        `).join('')}
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px; padding-bottom:10px;">
+        ${notifications.filter(n=>state.notifFilter==='Semua' || n.kategori===state.notifFilter).map(n=>`
+          <div class="card" style="cursor:pointer; border-color:${!n.dibaca?'var(--accent)':'var(--border)'};" onclick="toggleNotifRead(${n.id})">
+            <div class="row between">
+              <div class="row gap10">
+                <div style="width:36px;height:36px;border-radius:10px;background:${notifStyle(n.kategori).bg};display:flex;align-items:center;justify-content:center;color:${notifStyle(n.kategori).fg};"><span style="width:17px;height:17px;">${notifIcon(n.kategori)}</span></div>
+                <div style="text-align:left;">
+                  <div style="font-weight:700; font-size:13px;">${n.judul}${!n.dibaca?' <span style="display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--accent); margin-left:2px;"></span>':''}</div>
+                  <div class="muted" style="font-size:11px; margin-top:2px;">${n.dari} · ${n.waktu}</div>
+                </div>
+              </div>
+              <span class="badge badge-${notifBadgeColor(n.kategori)}">${n.kategori}</span>
+            </div>
+            ${state.expandedNotif===n.id ? `<div class="muted" style="font-size:12px; margin-top:10px; padding-top:10px; border-top:1px solid var(--border); line-height:1.5; text-align:left;">${n.isi}</div>` : ''}
+          </div>
+        `).join('') || `<div class="muted" style="font-size:12px; text-align:center;">Tidak ada notifikasi.</div>`}
+      </div>
+    </div>
+  `,
+
+  'admin-notifikasi': () => `
+    <div style="padding-top:6px;">
+      <div class="h-title" style="font-size:16px; margin-bottom:14px;">Kirim Notifikasi & Informasi</div>
+
+      <div class="field">
+        <label>Kategori</label>
+        <div class="row gap8">
+          ${['Umum','Kebijakan','Acara','Darurat'].map(k=>`
+            <button onclick="setNotifKategori('${k}')" class="btn" style="padding:10px; font-size:11px; background:${state.notifKategori===k?'var(--accent)':'var(--primary-soft)'}; color:${state.notifKategori===k?'#fff':'var(--primary)'};">${k}</button>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Judul</label>
+        <input type="text" id="notifJudul" placeholder="contoh: Rapat Evaluasi Bulanan">
+      </div>
+      <div class="field">
+        <label>Isi Pesan</label>
+        <textarea id="notifIsi" rows="4" style="border:1.5px solid var(--border); border-radius:12px; padding:12px 14px; font-size:13px; font-family:var(--font-body); background:var(--surface); outline:none; color:var(--ink); resize:none;" placeholder="Tulis informasi yang ingin disampaikan..."></textarea>
+      </div>
+      <div class="field">
+        <label>Target Penerima</label>
+        <select id="notifTarget">
+          <option>Semua Guru</option>
+          <option>Guru Aktif Saja</option>
+        </select>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="muted" style="font-size:11px; margin-bottom:10px;">Kirim Melalui</div>
+        <div class="row between" style="padding:6px 0;">
+          <span style="font-size:12px; font-weight:600;">Notifikasi Aplikasi</span>
+          <button onclick="toggleKirimChannel('aplikasi')" class="toggle" style="background:${state.kirimAplikasi?'var(--accent)':'var(--border)'};"><span class="knob" style="left:${state.kirimAplikasi?'22px':'2px'};"></span></button>
+        </div>
+        <div class="row between" style="padding:6px 0;">
+          <span style="font-size:12px; font-weight:600;">Email</span>
+          <button onclick="toggleKirimChannel('email')" class="toggle" style="background:${state.kirimEmail?'var(--accent)':'var(--border)'};"><span class="knob" style="left:${state.kirimEmail?'22px':'2px'};"></span></button>
+        </div>
+        <div class="row between" style="padding:6px 0;">
+          <span style="font-size:12px; font-weight:600;">SMS / WhatsApp</span>
+          <button onclick="toggleKirimChannel('sms')" class="toggle" style="background:${state.kirimSms?'var(--accent)':'var(--border)'};"><span class="knob" style="left:${state.kirimSms?'22px':'2px'};"></span></button>
+        </div>
+      </div>
+
+      <button class="btn btn-accent" style="margin-bottom:20px;" onclick="submitNotif()"><span style="display:inline-flex; align-items:center; justify-content:center; gap:6px;"><span style="width:16px;height:16px;">${ic.send}</span>Kirim Sekarang</span></button>
+
+      <div class="row between" style="margin-bottom:10px;">
+        <div class="h-title" style="font-size:13px;">Riwayat Terkirim</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px; padding-bottom:10px;">
+        ${notifications.map(n=>`
+          <div class="card">
+            <div class="row between">
+              <div>
+                <div style="font-weight:700; font-size:13px;">${n.judul}</div>
+                <div class="muted" style="font-size:11px; margin-top:2px;">Ke: ${n.target} · ${n.waktu}</div>
+                <div class="muted" style="font-size:10px; margin-top:2px;">Via ${(n.kanal||['Aplikasi']).join(', ')}</div>
+              </div>
+              <span class="badge badge-${notifBadgeColor(n.kategori)}">${n.kategori}</span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `,
+
+  'admin-notif-confirm': () => `
+    <div style="padding-top:24px; text-align:center;">
+      <div style="width:76px; height:76px; border-radius:50%; background:var(--success-soft); color:var(--success); display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">
+        <div style="width:34px;height:34px;">${ic.check}</div>
+      </div>
+      <div class="h-title" style="font-size:17px; margin-bottom:4px;">Notifikasi Terkirim</div>
+      <div class="muted" style="font-size:12px; margin-bottom:20px;">Informasi telah dikirim ke penerima terpilih</div>
+
+      <div class="card" style="text-align:left; margin-bottom:10px;">
+        ${profileRow('Kategori', state.lastNotif?.kategori || '—')}
+        ${profileRow('Judul', state.lastNotif?.judul || '—')}
+        ${profileRow('Target', state.lastNotif?.target || '—')}
+        ${profileRow('Kirim Melalui', (state.lastNotif?.kanal||['Aplikasi']).join(', '))}
+      </div>
+
+      <button class="btn btn-primary" style="max-width:240px; margin:6px auto 0;" onclick="go('admin-notifikasi')">Selesai</button>
+    </div>
+  `,
+
+  /* ================= KELOLA ADMIN ================= */
+  'admin-kelola-admin': () => `
+    <div style="padding-top:6px;">
+      <div class="h-title" style="font-size:16px; margin-bottom:4px;">Kelola Pengguna Admin</div>
+      <div class="muted" style="font-size:12px; margin-bottom:14px;">Atur akun yang memiliki akses Admin/HRD</div>
+
+      <button class="btn btn-accent" style="margin-bottom:16px;" onclick="go('admin-tambah-admin')">+ Tambah Admin</button>
+
+      <div style="display:flex; flex-direction:column; gap:10px; padding-bottom:10px;">
+        ${adminUsers.map((a,i)=>adminRow(a,i)).join('')}
+      </div>
+    </div>
+  `,
+
+  'admin-tambah-admin': () => `
+    <div style="padding-top:6px;">
+      <div class="h-title" style="font-size:16px; margin-bottom:14px;">Tambah Admin Baru</div>
+
+      <div class="field">
+        <label>Nama Lengkap</label>
+        <input type="text" id="adminNama" placeholder="contoh: Rina Wijaya">
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="text" id="adminEmail" placeholder="nama@perusahaan.id">
+      </div>
+      <div class="field">
+        <label>Hak Akses</label>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${['Kelola Guru','Laporan','Persetujuan Izin','Kelola Admin'].map((h,idx)=>`
+            <label class="card row gap10" style="padding:10px 14px; font-size:12px; font-weight:600; cursor:pointer;">
+              <input type="checkbox" class="admin-akses-check" value="${h}" ${idx<3?'checked':''} style="accent-color:var(--accent); width:16px; height:16px;">
+              ${h}
+            </label>
+          `).join('')}
+        </div>
+      </div>
+
+      <button class="btn btn-accent" style="margin-top:6px; margin-bottom:10px;" onclick="submitAdmin()">Simpan Admin</button>
+      <button class="btn btn-ghost" onclick="go('admin-kelola-admin')">Batal</button>
+    </div>
+  `,
+
+  'admin-tambah-guru': () => `
+    <div style="padding-top:6px;">
+      <div class="h-title" style="font-size:16px; margin-bottom:14px;">Tambah Guru Baru</div>
+
+      <div class="field">
+        <label>Nama Lengkap</label>
+        <input type="text" id="guruNama" placeholder="contoh: Rina Wijaya">
+      </div>
+      <div class="field">
+        <label>NIP / No. Induk Guru</label>
+        <input type="text" id="guruNip" placeholder="contoh: 20260145">
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="text" id="guruEmail" placeholder="nama@perusahaan.id">
+      </div>
+      <div class="field">
+        <label>Jabatan / Mata Pelajaran</label>
+        <input type="text" id="guruJabatan" placeholder="contoh: Guru Matematika">
+      </div>
+      <div class="field">
+        <label>Kata Sandi Awal</label>
+        <input type="password" id="guruSandi" placeholder="••••••••">
+      </div>
+
+      <button class="btn btn-accent" style="margin-top:6px; margin-bottom:10px;" onclick="submitKaryawan()">Simpan Guru</button>
+      <button class="btn btn-ghost" onclick="go('admin-karyawan')">Batal</button>
+    </div>
+  `,
+};
+
+/* ============ HELPERS ============ */
+function quickMenu(icon,label,target,count){
+  return `<div onclick="${target?`go('${target}')`:''}" class="card" style="text-align:center; padding:14px 6px; cursor:pointer; position:relative;">
+    ${count ? `<span style="position:absolute; top:6px; right:8px; min-width:16px; height:16px; padding:0 4px; border-radius:8px; background:var(--danger); color:#fff; font-size:9px; font-weight:800; display:flex; align-items:center; justify-content:center; font-family:var(--font-display);">${count}</span>` : ''}
+    <div style="color:var(--accent-dark); margin-bottom:6px; display:flex; justify-content:center;">${icon}</div>
+    <div style="font-size:10.5px; font-weight:700; color:var(--primary);">${label}</div>
+  </div>`;
+}
+function statPill(num,label,color){
+  return `<div class="card" style="flex:1; text-align:center; padding:12px 6px;">
+    <div style="font-family:var(--font-display); font-weight:800; font-size:16px; color:var(--${color==='muted'?'muted':color});">${num}</div>
+    <div class="muted" style="font-size:10px; margin-top:2px;">${label}</div>
+  </div>`;
+}
+function statCard(num,label,color){
+  return `<div class="card">
+    <div class="row between">
+      <div style="font-family:var(--font-display); font-weight:800; font-size:22px;">${num}</div>
+      <span class="badge badge-${color}">●</span>
+    </div>
+    <div class="muted" style="font-size:11px; margin-top:2px;">${label}</div>
+  </div>`;
+}
+function employeeRow(e){
+  const i = employees.indexOf(e);
+  return `<div class="card" style="opacity:${e.active?1:.6};">
+    <div class="row between">
+      <div class="row gap10">
+        <div style="width:36px;height:36px;border-radius:10px;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:12px;color:var(--primary);">${e.name.split(' ').map(n=>n[0]).slice(0,2).join('')}</div>
+        <div>
+          <div style="font-weight:700; font-size:13px;">${e.name}</div>
+          <div class="muted" style="font-size:11px;">${e.pos}</div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <span class="badge badge-${e.color}">${e.status}</span>
+        <div class="muted" style="font-size:10px; margin-top:4px;">${e.time}</div>
+      </div>
+    </div>
+    <div class="row between" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
+      <span class="muted" style="font-size:11px;">Status Akun: <b style="color:${e.active?'var(--success)':'var(--danger)'};">${e.active?'Aktif':'Nonaktif'}</b></span>
+      <div class="row gap8">
+        <button onclick="toggleEmployeeActive(${i})" class="toggle" style="background:${e.active?'var(--accent)':'var(--border)'};">
+          <span class="knob" style="left:${e.active?'22px':'2px'};"></span>
+        </button>
+        <button onclick="deleteEmployee(${i})" style="width:28px;height:28px;border-radius:8px;border:none;background:var(--danger-soft);color:var(--danger);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;">
+          <span style="width:15px;height:15px;">${ic.trash}</span>
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+function simpanInstansi(){
+  const v = document.getElementById('instansiInput').value.trim();
+  if(v){ state.instansiNama = v; }
+  state.editInstansi = false;
+  render();
+}
+function batalEditInstansi(){ state.editInstansi = false; render(); }
+function setIzinFilter(f){ state.izinFilter = f; render(); }
+function karyawanMatchesFilter(e, filter){
+  if(filter==='Semua') return true;
+  if(filter==='Aktif') return e.active;
+  if(filter==='Nonaktif') return !e.active;
+  return e.status === filter;
+}
+function karyawanListHtml(){
+  const q = state.karyawanSearch.trim().toLowerCase();
+  let filtered = employees.filter(e=>karyawanMatchesFilter(e, state.karyawanFilter));
+  if(q) filtered = filtered.filter(e=>e.name.toLowerCase().includes(q));
+  if(!filtered.length){
+    const msg = q ? `Tidak ada guru dengan nama "${state.karyawanSearch}".` : `Tidak ada guru pada kategori ini.`;
+    return `<div class="muted" style="font-size:12px; text-align:center; padding:20px 0;">${msg}</div>`;
+  }
+  return filtered.map(e=>employeeRow(e)).join('');
+}
+function filterKaryawan(v){
+  state.karyawanSearch = v;
+  const list = document.getElementById('karyawanList');
+  if(list) list.innerHTML = karyawanListHtml();
+}
+function setKaryawanFilter(f){ state.karyawanFilter = f; render(); }
+function karyawanFilterBadge(label, count, color){
+  const active = state.karyawanFilter === label;
+  const activeStyle = color==='primary' ? 'background:var(--primary); color:#fff;' : `background:var(--${color}); color:#fff;`;
+  const inactiveStyle = color==='primary' ? 'background:var(--primary-soft); color:var(--primary);' : '';
+  return `<span onclick="setKaryawanFilter('${label}')" class="badge ${active?'':(color!=='primary'?'badge-'+color:'')}" style="cursor:pointer; white-space:nowrap; ${active?activeStyle:inactiveStyle} ${active?'box-shadow:0 2px 6px rgba(0,0,0,.15);':''}">${label} (${count})</span>`;
+}
+function izinFilterBadge(label, count, color){
+  const active = state.izinFilter === label;
+  const activeStyle = color==='primary' ? 'background:var(--primary); color:#fff;' : `background:var(--${color}); color:#fff;`;
+  const inactiveStyle = color==='primary' ? 'background:var(--primary-soft); color:var(--primary);' : '';
+  return `<span onclick="setIzinFilter('${label}')" class="badge ${active?'':(color!=='primary'?'badge-'+color:'')}" style="cursor:pointer; white-space:nowrap; ${active?activeStyle:inactiveStyle} ${active?'box-shadow:0 2px 6px rgba(0,0,0,.15);':''}">${label} (${count})</span>`;
+}
+function toggleEmployeeActive(i){ employees[i].active = !employees[i].active; render(); }
+function deleteEmployee(i){
+  if(confirm('Hapus data guru '+employees[i].name+'? Tindakan ini tidak dapat dibatalkan.')){
+    employees.splice(i,1);
+    render();
+  }
+}
+function methodChip(id,label,icon){
+  const active = state.verifyMethod===id;
+  return `<button onclick="setVerifyMethod('${id}')" class="method-chip" style="border:1.5px solid ${active?'var(--accent)':'var(--border)'}; background:${active?'var(--accent-soft)':'var(--surface)'}; color:${active?'var(--accent-dark)':'var(--muted)'};">
+    <span style="width:18px;height:18px;">${icon}</span>
+    <span style="font-size:9px; font-weight:700; font-family:var(--font-display);">${label}</span>
+  </button>`;
+}
+function profileRow(label,val){
+  return `<div class="card row between" style="margin-bottom:10px; text-align:left;">
+    <span class="muted" style="font-size:12px;">${label}</span>
+    <span style="font-weight:700; font-size:12px;">${val}</span>
+  </div>`;
+}
+
+/* ============ CLOCK ============ */
+function tick(){
+  const t = new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+  const a = document.getElementById('clockTime'); if(a) a.textContent = t;
+  const b = document.getElementById('liveClock'); if(b) b.textContent = t;
+  const c = document.getElementById('liveClock2'); if(c) c.textContent = t;
+}
+setInterval(tick, 1000*15);
+
+render();
+tick();
+</script>
+</body>
+</html>
